@@ -7,8 +7,21 @@ post_class: post-template
 
 <!-- Begin Article
 ================================================== -->
-{% assign pl_months = "stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia" | split: "," %}
-{% assign pl_month = pl_months[page.date | date: "%m" | minus: 1] %}
+{% capture m %}{{ page.date | date: "%m" }}{% endcapture %}
+{% case m %}
+{% when "01" %}{% assign pl_month = "stycznia" %}
+{% when "02" %}{% assign pl_month = "lutego" %}
+{% when "03" %}{% assign pl_month = "marca" %}
+{% when "04" %}{% assign pl_month = "kwietnia" %}
+{% when "05" %}{% assign pl_month = "maja" %}
+{% when "06" %}{% assign pl_month = "czerwca" %}
+{% when "07" %}{% assign pl_month = "lipca" %}
+{% when "08" %}{% assign pl_month = "sierpnia" %}
+{% when "09" %}{% assign pl_month = "września" %}
+{% when "10" %}{% assign pl_month = "października" %}
+{% when "11" %}{% assign pl_month = "listopada" %}
+{% when "12" %}{% assign pl_month = "grudnia" %}
+{% endcase %}
 
 	<div class="row">
 		
