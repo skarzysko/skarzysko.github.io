@@ -51,6 +51,7 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
   1. Wait ~10 seconds, then curl the deployed page.
   2. Compare against the previous version; if unchanged, retry after another short wait.
   3. Include a **page version marker** (e.g., commit SHA) in the check so you can detect the new deploy reliably.
+- **Version marker implementation**: append an HTML comment with the current commit SHA to the end of `_layouts/default.html` (`<!-- build: <sha> -->`). After pushing, curl the deployed page and grep for that SHA; retry every ~10s until it appears (or give up after a few minutes).
 - Content language: Polish; site is for Skarżysko-Kamienna infrastructure improvement ideas.
 
 ## Future requirements (append here)
