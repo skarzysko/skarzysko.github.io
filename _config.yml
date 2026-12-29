@@ -1,5 +1,5 @@
 title: "Affiliates"
-build: 2
+build: 3
 email: wowthemesnet@gmail.com
 timezone: UTC
 baseurl: ""
@@ -9,8 +9,8 @@ favicon: 'assets/images/favicon.ico'
 author: Sal
 paginate: 30
 disqus: 'demowebsite'
-locale: en_us
-lang: en_us
+locale: "pl-PL"
+lang: "pl"
 feed_items: 10
 feed_update_period: daily
 feed_update_frequency: 1

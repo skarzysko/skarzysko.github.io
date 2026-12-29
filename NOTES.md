@@ -43,6 +43,8 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
   - Rebrand from "Affiliates" demo to a real site name/tagline reflecting the hometown mission.
   - Category/topic taxonomy in `_data/menus.yml` + posts front matter should map to improvement topics.
   - Remove/replace WowThemesNet demo content (hero, authors, posts, social links).
+  - Polish UI: `locale: "pl-PL"`, `lang: "pl"`, `<html lang>` from site config; template labels
+    and dates translated in templates regardless of browser locale.
   - Possibly add sections like "About the project", contact, or how-to-propose-an-idea guidance.
 
 ## Working rules (append here)
@@ -56,7 +58,9 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
 
 ## Future requirements (append here)
 
-- [ ] (none yet)
+- [ ] Rebrand: site title, hero section, nav menu ("Get this theme" link), footer credits → Skarżysko-Kamienna identity
+- [ ] Remove/replace WowThemesNet demo content (hero copy, authors, social links)
+- [ ] Replace demo posts with real city improvement idea articles
 
 ## Changelog of changes made
 
@@ -64,3 +68,6 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
 - 2nd task: Fixed broken CSS/layout on deployed page — root cause was `baseurl: "/sko.github.io"`
   while the site is served at the repo root (`skarzysko.github.io`, user page). All asset/link URLs
   resolved to a path that returns 404. Changed `baseurl` to `""`.
+- 3rd task: Full Polish localization — `lang`/`locale` set to pl, `<html lang>` dynamic,
+  template labels translated (dates via `date_to_string: "other", "PL"`, pagination, postbox,
+  author box, categories page, 404 page). Browser locale no longer affects theme strings.
