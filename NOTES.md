@@ -50,3 +50,6 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
 ## Changelog of changes made
 
 - Created this notes file.
+- 2nd task: Fixed broken CSS/layout on deployed page — root cause was `baseurl: "/sko.github.io"`
+  while the site is served at the repo root (`skarzysko.github.io`, user page). All asset/link URLs
+  resolved to a path that returns 404. Changed `baseurl` to `""`.
