@@ -34,6 +34,7 @@ This file is expanded with requirements as they come in.
 This site is **not** a personal blog — it's a page for **hometown infrastructure improvement ideas**.
 
 - Articles cover various topics: proposals and concrete ideas on how to improve the city.
+- **City**: Skarżysko-Kamienna. **Content language**: Polish.
 - Audience: locals / city stakeholders interested in urban improvements.
 - Content direction: idea articles (transport, greenery, public space, services, etc.),
   likely categorized by topic or district.
