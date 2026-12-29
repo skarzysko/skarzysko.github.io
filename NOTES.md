@@ -29,6 +29,20 @@ This file is expanded with requirements as they come in.
 4. Newsletter/disqus/analytics includes contain placeholder config — decide whether to keep.
 5. `baseurl: "/sko.github.io"` vs repo name `skarzysko.github.io` — verify the GitHub Pages path is correct.
 
+## Project purpose (established)
+
+This site is **not** a personal blog — it's a page for **hometown infrastructure improvement ideas**.
+
+- Articles cover various topics: proposals and concrete ideas on how to improve the city.
+- Audience: locals / city stakeholders interested in urban improvements.
+- Content direction: idea articles (transport, greenery, public space, services, etc.),
+  likely categorized by topic or district.
+- Implications for future work:
+  - Rebrand from "Affiliates" demo to a real site name/tagline reflecting the hometown mission.
+  - Category/topic taxonomy in `_data/menus.yml` + posts front matter should map to improvement topics.
+  - Remove/replace WowThemesNet demo content (hero, authors, posts, social links).
+  - Possibly add sections like "About the project", contact, or how-to-propose-an-idea guidance.
+
 ## Future requirements (append here)
 
 - [ ] (none yet)
