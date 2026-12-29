@@ -20,6 +20,7 @@ This file is expanded with requirements as they come in.
 - **Styles**: `_sass/bootstrap` (compiled to compressed), `assets/css`, `assets/js`, `assets/images`.
 - **Plugins**: jekyll-paginate, sitemap, feed, seo-tag, archives.
 - Repo: branch `master`, remote `origin` → https://github.com/skarzysko/skarzysko.github.io.git
+- GitHub Pages deploys are usually faster than 60s — see *Working rules* for the deploy-check procedure.
 
 ## Observations / candidate cleanup items
 
@@ -43,6 +44,14 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
   - Category/topic taxonomy in `_data/menus.yml` + posts front matter should map to improvement topics.
   - Remove/replace WowThemesNet demo content (hero, authors, posts, social links).
   - Possibly add sections like "About the project", contact, or how-to-propose-an-idea guidance.
+
+## Working rules (append here)
+
+- **Deploy check after push**: don't wait a fixed 60s. Instead:
+  1. Wait ~10 seconds, then curl the deployed page.
+  2. Compare against the previous version; if unchanged, retry after another short wait.
+  3. Include a **page version marker** (e.g., commit SHA) in the check so you can detect the new deploy reliably.
+- Content language: Polish; site is for Skarżysko-Kamienna infrastructure improvement ideas.
 
 ## Future requirements (append here)
 
