@@ -1,5 +1,7 @@
 title: "Affiliates"
-build: 6
+build: 7
+exclude:
+  - NOTES.md
 email: wowthemesnet@gmail.com
 timezone: UTC
 baseurl: ""
