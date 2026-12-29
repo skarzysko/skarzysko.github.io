@@ -53,8 +53,13 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
   1. Wait ~10 seconds, then curl the deployed page.
   2. Compare against the previous version; if unchanged, retry after another short wait.
   3. Include a **page version marker** (e.g., commit SHA) in the check so you can detect the new deploy reliably.
+  4. If the marker doesn't appear within ~2 minutes, check build status instead of blindly waiting:
+     `gh api repos/skarzysko/skarzysko.github.io/pages/builds --jq '.[0]'` and
+     `gh run view <id> --log-failed` — a failed build won't deploy until fixed.
 - **Version marker implementation**: `_config.yml` holds `build: N` (increment on every push); `_layouts/default.html` ends with `<!-- build: {{ site.build }} -->`. After pushing, curl the deployed page and grep for `build: N`; if absent/old, wait ~10s and retry.
 - Content language: Polish; site is for Skarżysko-Kamienna infrastructure improvement ideas.
+- **NOTES.md must stay in `_config.yml` `exclude:`** — Jekyll renders root .md files, and
+  Liquid-looking snippets in notes (e.g. `{% case %}`) break the build if not excluded.
 - **Polish dates**: GitHub Pages' Jekyll (old Liquid) doesn't support locale-aware `date_to_string` ("PL"),
   nor `%-m`/`%-d` date formats, nor the `minus` filter. Use an explicit `{% case m %}` on
   `{% capture m %}{{ date | date: "%m" }}{% endcapture %}` mapping "01"–"12" → Polish month names.
@@ -75,3 +80,7 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
 - 3rd task: Full Polish localization — `lang`/`locale` set to pl, `<html lang>` dynamic,
   template labels translated (dates via `date_to_string: "other", "PL"`, pagination, postbox,
   author box, categories page, 404 page). Browser locale no longer affects theme strings.
+- 4th task: Polish dates fixed for real — GH Pages Jekyll lacks PL locale & modern Liquid
+  (`%-m`, `minus` filter); final approach is explicit `{% case %}` on zero-padded `%m`
+  in `_includes/postbox.html` + `_layouts/post.html`. Also excluded NOTES.md from build
+  (its unclosed `{% case %}` example broke the deploy of build 6). Verified live: "11 stycznia 2020".
