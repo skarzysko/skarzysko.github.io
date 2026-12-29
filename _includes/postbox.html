@@ -1,7 +1,7 @@
 <!-- begin post -->
 {% assign author = site.authors[post.author] %}
-{% case post.date | date: "%-m" %}
-{% when "1" %}{% assign pl_month = "stycznia" %}{% when "2" %}{% assign pl_month = "lutego" %}{% when "3" %}{% assign pl_month = "marca" %}{% when "4" %}{% assign pl_month = "kwietnia" %}{% when "5" %}{% assign pl_month = "maja" %}{% when "6" %}{% assign pl_month = "czerwca" %}{% when "7" %}{% assign pl_month = "lipca" %}{% when "8" %}{% assign pl_month = "sierpnia" %}{% when "9" %}{% assign pl_month = "września" %}{% when "10" %}{% assign pl_month = "października" %}{% when "11" %}{% assign pl_month = "listopada" %}{% when "12" %}{% assign pl_month = "grudnia" %}{% endcase %}
+{% assign pl_months = "stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia" | split: "," %}
+{% assign pl_month = pl_months[post.date | date: "%m" | minus: 1] %}
 <div class="card">
     <a href="{{ post.url | absolute_url }}">
         {% if post.image %} <img class="rounded mb-4" src="{{ site.baseurl }}/{{ post.image }}" alt="{{ post.title }}"> {% endif %}
@@ -13,7 +13,7 @@
             <div class="wrapfooter small d-flex align-items-center">
                 <span class="author-meta">
                 Autor:  <span class="post-name"> {% if post.author %}{{ author.display_name }}{% else %}{{ site.author }}{% endif %}</span>,
-                <span class="post-date">{{ post.date | date: "%-d" }} {{ pl_month }} {{ post.date | date: "%Y" }}</span>
+                <span class="post-date">{{ post.date | date: "%d" }} {{ pl_month }} {{ post.date | date: "%Y" }}</span>
                 </span>               
                 <div class="clearfix"></div>
             </div>

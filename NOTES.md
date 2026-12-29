@@ -55,9 +55,10 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
   3. Include a **page version marker** (e.g., commit SHA) in the check so you can detect the new deploy reliably.
 - **Version marker implementation**: `_config.yml` holds `build: N` (increment on every push); `_layouts/default.html` ends with `<!-- build: {{ site.build }} -->`. After pushing, curl the deployed page and grep for `build: N`; if absent/old, wait ~10s and retry.
 - Content language: Polish; site is for Skarżysko-Kamienna infrastructure improvement ideas.
-- **Polish dates**: GitHub Pages' Jekyll doesn't support locale-aware `date_to_string` ("PL") —
-  use explicit Liquid `case` mapping of month number → Polish genitive month name
-  (already implemented in `_includes/postbox.html` and `_layouts/post.html`).
+- **Polish dates**: GitHub Pages' Jekyll (old Liquid) doesn't support locale-aware `date_to_string` ("PL")
+  nor `%-m`/`%-d` formats. Use a lookup array instead:
+  `{% assign pl_months = "stycznia,...,grudnia" | split: "," %}` then
+  `pl_months[date | date: "%m" | minus: 1]`. Implemented in `_includes/postbox.html` and `_layouts/post.html`.
 
 ## Future requirements (append here)
 
