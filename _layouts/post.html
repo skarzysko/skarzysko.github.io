@@ -7,6 +7,8 @@ post_class: post-template
 
 <!-- Begin Article
 ================================================== -->
+{% case page.date | date: "%-m" %}
+{% when "1" %}{% assign pl_month = "stycznia" %}{% when "2" %}{% assign pl_month = "lutego" %}{% when "3" %}{% assign pl_month = "marca" %}{% when "4" %}{% assign pl_month = "kwietnia" %}{% when "5" %}{% assign pl_month = "maja" %}{% when "6" %}{% assign pl_month = "czerwca" %}{% when "7" %}{% assign pl_month = "lipca" %}{% when "8" %}{% assign pl_month = "sierpnia" %}{% when "9" %}{% assign pl_month = "września" %}{% when "10" %}{% assign pl_month = "października" %}{% when "11" %}{% assign pl_month = "listopada" %}{% when "12" %}{% assign pl_month = "grudnia" %}{% endcase %}
 
 	<div class="row">
 		
@@ -49,9 +51,9 @@ post_class: post-template
             <!-- Post Date -->
             <p>
             <small>
-                <span class="post-date"><time class="post-date" datetime="{{ page.date | date:"%Y-%m-%d" }}">{{ page.date | date_to_string: "other", "PL" }}</time></span>           
+                <span class="post-date"><time class="post-date" datetime="{{ page.date | date:"%Y-%m-%d" }}">{{ page.date | date: "%-d" }} {{ pl_month }} {{ page.date | date: "%Y" }}</time></span>
                 {% if page.last_modified_at %}
-                (Zaktualizowano: <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date: "%-d %B %Y", "pl" }}</time>)
+                (Zaktualizowano: <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date: "%-d %Y" }}</time>)
                 {% endif %}
                 </small>
             </p>
