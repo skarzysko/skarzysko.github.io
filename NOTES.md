@@ -138,3 +138,10 @@ kolorowanie ikon) zmieniamy tylko `city_map.html` + ewentualnie dodanie kluczy d
 
 ### Aktualny stan: 6 przykładowych znaczników dummy (jeden na kategorię), współrzędne
 orientacyjne w granicach miasta — do podmiany na dokładne lokalizacje z artykułami.
+- 9th task: New article "Skrzyżowanie Niepodległości, Metalowców i Legionów — potrzeba
+  budowy ronda" (`_posts/2025-06-15-skrzyzowanie-niepodleglosci-metalowcow-legionow.md`,
+  category Infrastruktura drogowa). Junction located via Overpass: all three streets share
+  node 51.1063, 20.85193 (verified: pairwise junction intersections). Added matching map
+  marker "🔄 Rondo Niepodległości / Metalowców / Legionów" in `_data/map_markings.yml`
+  linking to `/skrzyzowanie-niepodleglosci-metalowcow-legionow/` (Jekyll slug = filename,
+  verified locally with jekyll 3.10). Bumped `build` to 13.

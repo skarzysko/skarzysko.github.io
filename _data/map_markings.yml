@@ -5,6 +5,14 @@
 # link: adres artykułu na stronie (pusty = brak)
 
 markings:
+  - title: "Rondo Niepodległości / Metalowców / Legionów"
+    icon: "🔄"
+    category: "Infrastruktura drogowa"
+    description: "Propozycja budowy ronda w miejscu skrzyżowania Alei Niepodległości z ul. Metalowców i Legionów."
+    lat: 51.1063
+    lng: 20.85193
+    link: "/skrzyzowanie-niepodleglosci-metalowcow-legionow/"
+
   - title: "Remont ul. Wojska Polskiego"
     icon: "🛣️"
     category: "Infrastruktura drogowa"
