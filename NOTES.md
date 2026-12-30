@@ -101,3 +101,6 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
   `assets/css/custom.css` (`.sidebar-map` bleeds to section edges) — note `theme.scss`
   is NOT compiled on GH Pages (only theme.css/custom.css are linked), so custom.css is
   the right place. Bumped `build` to 10.
+- 8th task: Fixed sidebar map centering — previous coords (~51.21N) pointed at Szydłowiec.
+  Correct Skarżysko-Kamienna center verified via Nominatim: 51.1139, 20.8579. Updated embed
+  bbox/marker in `_includes/sidebar.html`. Bumped `build` to 11.
