@@ -4,3 +4,9 @@ Just customize your theme here.
 ================================================== */
 
 body {}
+/* Sidebar map section */
+.sidebar-section .sidebar-map {
+    display: block;
+    margin: -15px;
+    width: calc(100% + 30px);
+}

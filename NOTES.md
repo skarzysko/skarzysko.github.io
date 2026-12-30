@@ -95,3 +95,9 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
   is-intelligence-enough, we-all-wait-for-summer. Kept `2024-02-29-porownanie.md`
   (real content). New posts have no `author` field — templates fall back to `site.author`.
   Bumped `build` to 9.
+- 7th task: Added "Mapa miasta" section at the top of the sidebar (`_includes/sidebar.html`),
+  above Newsletter — free OpenStreetMap embed iframe centered on Skarżysko-Kamienna
+  (bbox ~20.85–20.92E, 51.185–51.235N; marker at the town center). Style added to
+  `assets/css/custom.css` (`.sidebar-map` bleeds to section edges) — note `theme.scss`
+  is NOT compiled on GH Pages (only theme.css/custom.css are linked), so custom.css is
+  the right place. Bumped `build` to 10.
