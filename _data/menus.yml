@@ -1,13 +1,13 @@
 # Top Menu
 topmenu:
 
-- title: Home
+- title: Strona główna
   url: ""
 
-- title: About
+- title: O nas
   url: "about/"
 
-- title: Contact
+- title: Kontakt
   url: "contact/"
 
 - title: Get this theme  
@@ -18,13 +18,13 @@ topmenu:
 # Footer Menu
 footermenu:
 
-- title: Home
+- title: Strona główna
   url: ""
 
-- title: Privacy Policy
+- title: Polityka prywatności
   url: "privacy-policy/"
 
-- title: Contact
+- title: Kontakt
   url: "contact/"
 
 - title: Download

@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Privacy Policy
+title: Polityka prywatności
 permalink: /privacy-policy/
 comments: false
 ---

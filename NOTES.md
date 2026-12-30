@@ -83,4 +83,7 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
 - 4th task: Polish dates fixed for real — GH Pages Jekyll lacks PL locale & modern Liquid
   (`%-m`, `minus` filter); final approach is explicit `{% case %}` on zero-padded `%m`
   in `_includes/postbox.html` + `_layouts/post.html`. Also excluded NOTES.md from build
-  (its unclosed `{% case %}` example broke the deploy of build 6). Verified live: "11 stycznia 2020".
+  (its unclosed `{% case %}` example broke the deploy of build 6). Verified live: "11 stycznia 2020".- 5th task: Polish UI menu/page titles — `Home → Strona główna`, `About → O nas`,
+  `Contact → Kontakt` (top + footer menus), `Privacy Policy → Polityka prywatności`
+  (footer menu + page title). Bumped `build` to 8. Left "Get this theme"/"Download"
+  external theme links untouched for now.
