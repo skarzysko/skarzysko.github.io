@@ -10,3 +10,12 @@ body {}
     margin: -15px;
     width: calc(100% + 30px);
 }
+
+/* Mapa miasta (Leaflet) */
+#city-map { height: 300px; border-radius: 4px; }
+.icon-marker {
+    font-size: 24px; line-height: 30px; text-align: center;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,.4));
+}
+.map-popup { max-width: 220px; font-size: 14px; }
+.map-popup-cat { color: #888; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }

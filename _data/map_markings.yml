@@ -1,0 +1,54 @@
+# Mapa miasta — baza znaczników (propozycji ulepszeń)
+# Format elasticsearch: dodawaj/usuwaj/wpisuj dowolnie.
+# icon: emoji wyświetlane w markerze
+# lat/lng: współrzędne WGS84
+# link: adres artykułu na stronie (pusty = brak)
+
+markings:
+  - title: "Remont ul. Wojska Polskiego"
+    icon: "🛣️"
+    category: "Infrastruktura drogowa"
+    description: "Potrzebny remont nawierzchni i chodników na odcinku od ronda."
+    lat: 51.1148
+    lng: 20.8625
+    link: "/infrastruktura-drogowa/"
+
+  - title: "Nowy plac zabaw os. A"
+    icon: "🛝"
+    category: "Dzieci"
+    description: "Propozycja budowy placu zabaw z nawierzchnią bezpieczną dla dzieci."
+    lat: 51.1120
+    lng: 20.8690
+    link: "/dzieci/"
+
+  - title: "Ławki przy Alejach"
+    icon: "🪑"
+    category: "Miejsca publiczne"
+    description: "Brak miejsc do odpoczynku wzdłuż alei; propozycja postawienia ławek."
+    lat: 51.1139
+    lng: 20.8579
+    link: "/miejsca-publiczne/"
+
+  - title: "Remont boiska OSiR"
+    icon: "⚽"
+    category: "Sport"
+    description: "Boisko wymaga wymowy nawierzchni i odnowienia oświetlenia."
+    lat: 51.1090
+    lng: 20.8710
+    link: "/sport/"
+
+  - title: "Przystanek przy ul. Łódzkiej"
+    icon: "🚌"
+    category: "Komunikacja publiczna"
+    description: "Propozycja dodania wiaty i oświetlenia na przystanku."
+    lat: 51.1160
+    lng: 20.8540
+    link: "/komunikacja-publiczna/"
+
+  - title: "Klub seniora — dojazd"
+    icon: "🚶"
+    category: "Seniorzy"
+    description: "Brak wind i poboczy przy budynkach użyteczności publicznej dla seniorów."
+    lat: 51.1128
+    lng: 20.8648
+    link: "/seniorzy/"

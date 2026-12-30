@@ -104,3 +104,37 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
 - 8th task: Fixed sidebar map centering — previous coords (~51.21N) pointed at Szydłowiec.
   Correct Skarżysko-Kamienna center verified via Nominatim: 51.1139, 20.8579. Updated embed
   bbox/marker in `_includes/sidebar.html`. Bumped `build` to 11.
+
+## Mapa miasta — plan i struktura danych (do przeczytania przed zmianami w mapie)
+
+Cel: interaktywna mapa Skarżyska-Kamiennej ze znacznikami poszczególnych propozycji
+ulepszeń (remont drogi, plac zabaw, przystanek itd.), każdy znacznik linkuje do
+artykułu ze szczegolami.
+
+### Struktura danych (`_data/map_markings.yml`)
+
+Elastyczna lista YAML — dodanie/zmiana/usunięcie znacznika NIE wymaga zmian w kodzie
+szablonu. Klucze wpisu:
+
+- `title` (wymagane): nazwa propozycji, np. "Remont ul. Wojska Polskiego"
+- `icon`: emoji renderowane jako marker (🛣️ drogi, 🛝 dzieci, 🪑 przestrzenie publiczne,
+  ⚽ sport, 🚌 komunikacja, 🚶 seniorzy...). dowolny emoji — bez rejestracji typów
+- `category`: kategoria (spójna z kategoriami postów: Infrastruktura drogowa,
+  Miejsca publiczne, Sport, Komunikacja publiczna, Dzieci, Seniorzy)
+- `description`: 1–2 zdania opisujące potrzebę/proponowane ulepszenie
+- `lat`, `lng` (wymagane): współrzędne WGS84; bez nich znacznik jest pomijany
+- `link`: URL artykułu na stronie, np. `/infrastruktura-drogowa/`; pusty = brak linku
+
+Znaczniki renderowane są przez `_includes/city_map.html` (Leaflet z unpkg, CDN;
+ikony jako L.divIcon z emoji; popup: title + kategoria + description + link).
+Mapa osadzona w sidebarze (`_includes/sidebar.html`, sekcja "Mapa miasta"), więc
+pojawia się na stronie głównej i przy postach. Centrowana na rynku (51.1139, 20.8579), zoom 14.
+
+### Jak dodać nowy znacznik
+
+Wystarczy dopisać wpis do `markings:` w `_data/map_markings.yml` i zbudować stronę.
+Zero zmian w HTML/JS/CSS. Przy przyszłych rozszerzeniach (np. filtry po kategorii,
+kolorowanie ikon) zmieniamy tylko `city_map.html` + ewentualnie dodanie kluczy do YAML-a.
+
+### Aktualny stan: 6 przykładowych znaczników dummy (jeden na kategorię), współrzędne
+orientacyjne w granicach miasta — do podmiany na dokładne lokalizacje z artykułami.
