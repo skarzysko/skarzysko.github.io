@@ -87,3 +87,11 @@ This site is **not** a personal blog — it's a page for **hometown infrastructu
   `Contact → Kontakt` (top + footer menus), `Privacy Policy → Polityka prywatności`
   (footer menu + page title). Bumped `build` to 8. Left "Get this theme"/"Download"
   external theme links untouched for now.
+- 6th task: Replaced the six English demo posts with Polish placeholder articles for the
+  improvement scopes: Infrastruktura drogowa, Miejsca publiczne, Sport, Komunikacja
+  publiczna, Dzieci, Seniorzy (files `2025-01-0*-*.md`, one category each, template body:
+  problem → solution → benefits). Each is marked as placeholder to be filled later.
+  Removed: tree-of-codes, red-riding, markup-example, powerful-things-markdown-editor,
+  is-intelligence-enough, we-all-wait-for-summer. Kept `2024-02-29-porownanie.md`
+  (real content). New posts have no `author` field — templates fall back to `site.author`.
+  Bumped `build` to 9.
